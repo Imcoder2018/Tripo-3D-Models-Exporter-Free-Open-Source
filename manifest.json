@@ -1,0 +1,77 @@
+{
+  "manifest_version": 3,
+  "name": "Tripo 3D Studio - Open Source 3D Viewer & Exporter",
+  "short_name": "Tripo 3D Studio",
+  "version": "3.2.0",
+  "description": "Free & open-source 3D model viewer, folder gallery & exporter for GLB, FBX, 3MF, STL, OBJ, PLY, DAE & Blender. 100% local processing with zero backend servers.",
+  "permissions": [
+    "storage",
+    "downloads",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "*://*.tripo3d.ai/*",
+    "*://*.tripo3d.com/*",
+    "*://*.cloudfront.net/*",
+    "*://*.amazonaws.com/*",
+    "*://*.googleapis.com/*",
+    "*://*.r2.cloudflarestorage.com/*",
+    "*://*.aliyuncs.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tripo 3D Studio (Open Source)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://studio.tripo3d.ai/*",
+        "*://*.tripo3d.ai/*"
+      ],
+      "js": [
+        "lib/meshopt_decoder.js",
+        "lib/converter.bundle.js",
+        "lib/glb_tools.js",
+        "lib/model_parsers.js",
+        "lib/viewer3d.js",
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inpage_sniffer.js",
+        "lib/*",
+        "icons/*",
+        "viewer.html"
+      ],
+      "matches": [
+        "*://studio.tripo3d.ai/*",
+        "*://*.tripo3d.ai/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "author": "Muhammad Waqar Sikandar",
+  "homepage_url": "https://github.com/Imcoder2018"
+}

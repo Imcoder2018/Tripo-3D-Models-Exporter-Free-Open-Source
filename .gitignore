@@ -1,0 +1,26 @@
+# Backup directories created by upgrade scripts
+backup_before_*/
+backup_*/
+
+# Local helper / migration Python scripts
+upgrade_extension.py
+fix_meshopt_and_csp.py
+upgrade_v32.py
+prepare_opensource.py
+fix_no_detection.py
+ai_studio_code.py
+*.py
+__pycache__/
+*.pyc
+
+# Packaged extension artifacts
+*.zip
+*.crx
+*.pem
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

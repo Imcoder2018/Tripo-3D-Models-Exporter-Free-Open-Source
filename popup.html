@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tripo 3D Studio Exporter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo-box">
+      <img src="icons/icon48.png" alt="Logo" class="logo-img" />
+      <div>
+        <h1 class="title">Tripo 3D Studio</h1>
+        <p class="subtitle">Preview, Inspect & Export <span class="ver">v3.2</span></p>
+      </div>
+    </div>
+    <button id="btnOpenViewerHeader" class="viewer-launch-btn" title="Open interactive full-page 3D Viewer in a new tab">
+      3D Viewer &#8599;
+    </button>
+  </header>
+
+  <main class="content">
+    <!-- Live 3D Preview Viewport -->
+    <section class="viewport-card">
+      <canvas id="popupCanvas" class="viewport-canvas"></canvas>
+      <div id="viewportOverlay" class="viewport-overlay">
+        <div id="overlayIcon" class="overlay-cube">&#9671;</div>
+        <div id="overlayTitle" class="overlay-title">No 3D Model Detected Yet</div>
+        <div id="overlaySub" class="overlay-sub">Open a model in Tripo3D Studio, or launch the full 3D Viewer to load a local .glb file.</div>
+        <button id="btnEmptyOpenViewer" class="btn-ghost-sm">Open 3D Viewer &#8599;</button>
+      </div>
+
+      <div class="vp-hud-tl">
+        <span id="statusDot" class="dot"></span>
+        <span id="statsPill">Waiting...</span>
+      </div>
+
+      <div class="vp-hud-tr">
+        <button id="btnPvSpin" class="hud-chip active" title="Toggle turntable spin">Spin</button>
+        <button id="btnPvMode" class="hud-chip" title="Cycle shading: Textured / Clay / Wire+ / Normals">Textured</button>
+        <button id="btnPvReset" class="hud-chip" title="Reset camera view">&#8634;</button>
+      </div>
+    </section>
+
+    <!-- Multi-model switcher (shown when >1 models detected) -->
+    <div id="modelPickerRow" class="model-picker hidden">
+      <label for="modelSelect">Detected Asset</label>
+      <select id="modelSelect"></select>
+    </div>
+
+    <!-- Custom Filename + Export Options -->
+    <section class="panel-box">
+      <div class="row-head">
+        <span class="section-title">CUSTOM FILENAME</span>
+        <label class="save-as-toggle" title="Open system Save As folder dialog when exporting">
+          <input type="checkbox" id="chkSaveAs" />
+          <span>Save As dialog</span>
+        </label>
+      </div>
+
+      <div class="filename-group">
+        <input id="customFilename" type="text" placeholder="my_3d_model" spellcheck="false" />
+        <span id="filenameExt" class="filename-ext">.glb</span>
+      </div>
+
+      <div id="scaleRow" class="scale-row hidden">
+        <label for="scaleInput">Target Print Size (longest axis)</label>
+        <div class="scale-input-wrap">
+          <input id="scaleInput" type="number" min="10" max="1000" step="5" value="120" />
+          <span>mm</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selectable Format Grid (GLB default/best) -->
+    <section class="panel-box">
+      <div class="row-head">
+        <span class="section-title">EXPORT FORMAT</span>
+        <span class="free-pill">OPEN SOURCE</span>
+      </div>
+      <div id="formatGrid" class="format-grid"></div>
+      <div id="formatNote" class="format-note"></div>
+    </section>
+
+    <!-- Primary Download CTA -->
+    <div class="action-bar">
+      <button id="btnDownloadPrimary" class="btn-download-primary" disabled>
+        Download GLB
+      </button>
+      <button id="btnOpenViewerFooter" class="btn-viewer-secondary" title="Inspect in Full-Page 3D Studio">
+        Inspect 3D &#8599;
+      </button>
+    </div>
+
+    <div id="messageBanner" class="msg-banner"></div>
+
+    <!-- Collapsible Manual URL & Diagnostics -->
+    <details class="tools-drawer">
+      <summary>Manual URL Fallback & Diagnostics</summary>
+      <div class="drawer-body">
+        <div class="input-group">
+          <input type="text" id="manualUrl" placeholder="Paste direct .glb model URL..." spellcheck="false" />
+          <button id="btnManualUse" class="btn-mini-gold">Load</button>
+        </div>
+        <div id="debugPanel" class="debug-panel"></div>
+        <button id="btnClearDetection" class="btn-rescan">
+          &#8635; Force Rescan Active Tab
+        </button>
+      </div>
+    </details>
+  </main>
+
+    <footer class="footer">
+    <span>Open Source · Developed by <a href="https://github.com/Imcoder2018" target="_blank" rel="noopener noreferrer">Muhammad Waqar Sikandar</a></span>
+  </footer>
+
+  <script src="lib/meshopt_decoder.js"></script>
+  <script src="lib/converter.bundle.js"></script>
+  <script src="lib/glb_tools.js"></script>
+  <script src="lib/model_parsers.js"></script>
+  <script src="lib/viewer3d.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tripo 3D Studio - Interactive 3D Viewer, Folder Gallery & Exporter</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="Logo" class="brand-logo" />
+      <div>
+        <div class="brand-title">Tripo 3D Studio <span class="tag">3D INSPECTOR</span></div>
+        <div id="topModelName" class="brand-sub">No model loaded</div>
+      </div>
+    </div>
+
+    <div class="top-tools">
+      <input id="localFileInput" type="file" accept=".glb,.gltf,.fbx,.obj,.stl,.ply,.3mf,.dae,.zip" multiple class="hidden" />
+      <input id="localFolderInput" type="file" webkitdirectory directory multiple class="hidden" />
+      <button id="btnToggleGallery" class="tool-btn hidden" title="Toggle Folder Gallery Sidebar">Gallery (0)</button>
+      <button id="btnLoadLocal" class="tool-btn" title="Open one or more 3D files (GLB, GLTF, FBX, OBJ, STL, PLY, 3MF, DAE)">Open File(s)</button>
+      <button id="btnLoadFolder" class="tool-btn gold" title="Select a local folder to auto-preview all 3D models inside it">Open Folder</button>
+      <div class="url-inline">
+        <input id="urlInput" type="text" placeholder="Paste 3D model URL..." spellcheck="false" />
+        <button id="btnLoadUrl" class="tool-btn">Load URL</button>
+      </div>
+      <button id="btnSnapshot" class="tool-btn" disabled title="Save PNG screenshot of current 3D view">Snapshot</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Left Local Folder Gallery Sidebar (Auto-opens when folder or multiple files uploaded) -->
+    <aside id="gallerySidebar" class="gallery-sidebar hidden">
+      <div class="gal-head">
+        <div>
+          <div id="galTitle" class="gal-title">Folder Models</div>
+          <div id="galCount" class="gal-sub">0 models</div>
+        </div>
+        <div class="gal-head-btns">
+          <button id="btnGalExpand" class="gal-icon-btn" title="Toggle Full-Screen Grid View">&#9638; Grid</button>
+          <button id="btnGalClose" class="gal-icon-btn" title="Hide Gallery">&times;</button>
+        </div>
+      </div>
+      <div class="gal-filters">
+        <input id="galSearch" type="text" placeholder="Search filename or folder..." spellcheck="false" />
+        <div id="galFormatChips" class="gal-chips"></div>
+      </div>
+      <div id="galProgress" class="gal-progress hidden">Rendering previews...</div>
+      <div id="galList" class="gal-list"></div>
+      <footer class="side-credit">
+        <div>100% Free &amp; Open Source · Zero Backend Servers</div>
+        <div>Developed by <a href="https://github.com/Imcoder2018" target="_blank" rel="noopener noreferrer">Muhammad Waqar Sikandar</a></div>
+      </footer>
+    </aside>
+
+    <!-- Center 3D Viewport -->
+    <section id="stageWrap" class="stage-wrap">
+      <canvas id="viewerCanvas" class="viewer-canvas"></canvas>
+      <!-- Hidden fixed-size offscreen canvas used to render folder thumbnails smoothly -->
+      <canvas id="thumbCanvas" class="thumb-offscreen"></canvas>
+
+      <div id="dropOverlay" class="drop-overlay hidden">
+        <div class="drop-box">Drop 3D files (GLB, FBX, OBJ, STL, PLY, 3MF, DAE) or an entire folder here</div>
+      </div>
+
+      <div id="emptyStage" class="empty-stage">
+        <div class="empty-icon">&#9671;</div>
+        <h2 id="emptyTitle">Universal 3D Model Viewer & Folder Studio</h2>
+        <p id="emptySub">Supports GLB, GLTF, FBX, OBJ, STL, PLY, 3MF & DAE. Drop individual files or an entire folder here to auto-preview every model.</p>
+        <div class="empty-actions">
+          <button id="btnStageLoadLocal" class="btn-gold">Open 3D File(s)</button>
+          <button id="btnStageLoadFolder" class="btn-outline">Open Local Folder</button>
+        </div>
+      </div>
+
+      <div class="controls-hint">
+        Left Drag: Orbit · Right/Shift Drag: Pan · Scroll: Zoom · Double-Click: Reset
+      </div>
+
+      <!-- Floating Studio Dock -->
+      <div class="studio-dock">
+        <div class="dock-group">
+          <span class="dock-lbl">Shade</span>
+          <button class="dock-btn active" data-mode="textured">Textured</button>
+          <button class="dock-btn" data-mode="clay">Clay</button>
+          <button class="dock-btn" data-mode="wire_overlay">Wire+</button>
+          <button class="dock-btn" data-mode="wireframe">Wire</button>
+          <button class="dock-btn" data-mode="normals">Normals</button>
+        </div>
+        <div class="dock-sep"></div>
+        <div class="dock-group">
+          <span class="dock-lbl">View</span>
+          <button class="dock-btn" data-cam="iso">Iso</button>
+          <button class="dock-btn" data-cam="front">Front</button>
+          <button class="dock-btn" data-cam="back">Back</button>
+          <button class="dock-btn" data-cam="left">Left</button>
+          <button class="dock-btn" data-cam="right">Right</button>
+          <button class="dock-btn" data-cam="top">Top</button>
+        </div>
+        <div class="dock-sep"></div>
+        <div class="dock-group">
+          <button id="btnDockGrid" class="dock-btn active">Grid</button>
+          <button id="btnDockBBox" class="dock-btn">BBox</button>
+          <button id="btnDockSpin" class="dock-btn active">Spin</button>
+        </div>
+        <div class="dock-sep"></div>
+        <div class="dock-group">
+          <span class="dock-lbl">Light</span>
+          <input id="lightSlider" type="range" min="0" max="360" value="42" class="light-slider" />
+          <div class="bg-swatches">
+            <button class="swatch active" data-bg="dark" style="background:#0e1219" title="Dark Studio"></button>
+            <button class="swatch" data-bg="slate" style="background:#232934" title="Mid Slate"></button>
+            <button class="swatch" data-bg="light" style="background:#dfe3e9" title="Light Studio"></button>
+            <button class="swatch" data-bg="void" style="background:#040507" title="Pure Void"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Inspector & Exporter Sidebar -->
+    <aside class="sidebar">
+      <div id="assetSwitcherCard" class="side-card hidden">
+        <div class="card-title">CAPTURED TRIPO ASSETS</div>
+        <select id="assetSelect" class="side-select"></select>
+      </div>
+
+      <div class="side-card">
+        <div class="card-head">
+          <span class="card-title">3D MESH INSPECTOR</span>
+          <span id="stFormat" class="src-badge">-</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box"><span class="stat-k">Triangles</span><span id="stTris" class="stat-v">-</span></div>
+          <div class="stat-box"><span class="stat-k">Vertices</span><span id="stVerts" class="stat-v">-</span></div>
+          <div class="stat-box"><span class="stat-k">File Size</span><span id="stSize" class="stat-v">-</span></div>
+          <div class="stat-box"><span class="stat-k">Parts</span><span id="stParts" class="stat-v">-</span></div>
+        </div>
+        <div class="dim-line">
+          <span>Dimensions (W × H × D)</span>
+          <strong id="stDims">-</strong>
+        </div>
+        <div class="check-pills">
+          <span id="chkTex" class="check-pill">Textures</span>
+          <span id="chkNorm" class="check-pill">Normals</span>
+          <span id="chkUV" class="check-pill">UV Map</span>
+        </div>
+      </div>
+
+      <div class="side-card export-card">
+        <div class="card-head">
+          <span class="card-title">EXPORT & CONVERT</span>
+          <span class="free-tag">OPEN SOURCE</span>
+        </div>
+
+        <label class="lbl-small" for="viewerFilename">Custom Filename</label>
+        <div class="name-group">
+          <input id="viewerFilename" type="text" placeholder="my_3d_model" spellcheck="false" />
+          <span id="viewerExt" class="ext-badge">.glb</span>
+        </div>
+
+        <div class="opts-row">
+          <label class="check-row">
+            <input type="checkbox" id="viewerSaveAs" />
+            <span>Ask where to save</span>
+          </label>
+          <div id="viewerScaleWrap" class="scale-inline hidden">
+            <span>Size:</span>
+            <input id="viewerScale" type="number" min="10" max="1000" step="5" value="120" />
+            <span>mm</span>
+          </div>
+        </div>
+
+        <div id="viewerFormatGrid" class="fmt-grid"></div>
+        <div id="viewerFormatNote" class="fmt-note"></div>
+
+        <button id="btnViewerExport" class="btn-export-main" disabled>Export & Save GLB</button>
+        <button id="btnDownloadOriginal" class="btn-orig hidden">Download Untouched Source File</button>
+
+        <div id="viewerToast" class="toast"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="lib/meshopt_decoder.js"></script>
+  <script src="lib/converter.bundle.js"></script>
+  <script src="lib/glb_tools.js"></script>
+  <script src="lib/model_parsers.js"></script>
+  <script src="lib/viewer3d.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>
