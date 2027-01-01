@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "3D Model Viewer & Exporter for Tripo3D",
   "short_name": "3D Viewer",
-  "version": "3.2.1",
-  "description": "Preview, inspect in 3D, and export Tripo3D & local 3D models to GLB, 3MF, STL, OBJ, PLY, DAE & Blender. 100% local.",
+  "version": "3.2.2",
+  "description": "Preview, inspect in 3D, and export Tripo3D and local 3D models in popular printing and modeling formats locally.",
   "permissions": [
     "storage",
     "downloads",

@@ -3,7 +3,7 @@
 // License: MIT - 100% local in-browser processing, zero backend servers or telemetry.
 
 // Background Service Worker v3.2.0 - Tripo 3D Studio
-const EXT_VERSION = "3.2.1";
+const EXT_VERSION = "3.2.2";
 const MAX_MODELS_PER_TAB = 12;
 
 const BLACKLIST_HOSTS = [
