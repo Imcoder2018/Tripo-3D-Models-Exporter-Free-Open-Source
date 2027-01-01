@@ -1,26 +1,21 @@
 {
   "manifest_version": 3,
-  "name": "Tripo 3D Studio - Open Source 3D Viewer & Exporter",
-  "short_name": "Tripo 3D Studio",
-  "version": "3.2.0",
-  "description": "Free & open-source 3D model viewer, folder gallery & exporter for GLB, FBX, 3MF, STL, OBJ, PLY, DAE & Blender. 100% local processing with zero backend servers.",
+  "name": "3D Model Viewer & Exporter for Tripo3D",
+  "short_name": "3D Viewer",
+  "version": "3.2.1",
+  "description": "Preview, inspect in 3D, and export Tripo3D & local 3D models to GLB, 3MF, STL, OBJ, PLY, DAE & Blender. 100% local.",
   "permissions": [
     "storage",
     "downloads",
     "webRequest"
   ],
   "host_permissions": [
-    "*://*.tripo3d.ai/*",
-    "*://*.tripo3d.com/*",
-    "*://*.cloudfront.net/*",
-    "*://*.amazonaws.com/*",
-    "*://*.googleapis.com/*",
-    "*://*.r2.cloudflarestorage.com/*",
-    "*://*.aliyuncs.com/*"
+    "https://*.tripo3d.ai/*",
+    "https://*.tripo3d.com/*"
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Tripo 3D Studio (Open Source)",
+    "default_title": "3D Model Viewer & Exporter",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
@@ -40,12 +35,11 @@
   "content_scripts": [
     {
       "matches": [
-        "*://studio.tripo3d.ai/*",
-        "*://*.tripo3d.ai/*"
+        "https://studio.tripo3d.ai/*",
+        "https://*.tripo3d.ai/*"
       ],
       "js": [
         "lib/meshopt_decoder.js",
-        "lib/converter.bundle.js",
         "lib/glb_tools.js",
         "lib/model_parsers.js",
         "lib/viewer3d.js",
@@ -58,14 +52,11 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "inpage_sniffer.js",
-        "lib/*",
-        "icons/*",
-        "viewer.html"
+        "inpage_sniffer.js"
       ],
       "matches": [
-        "*://studio.tripo3d.ai/*",
-        "*://*.tripo3d.ai/*"
+        "https://studio.tripo3d.ai/*",
+        "https://*.tripo3d.ai/*"
       ]
     }
   ],

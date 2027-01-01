@@ -418,6 +418,7 @@
           </div>
 
           <div id="txToast" class="toast"></div>
+          <div class="tx-credit">Open Source · by <a href="https://github.com/Imcoder2018" target="_blank" rel="noopener noreferrer">Muhammad Waqar Sikandar</a></div>
         </div>
       </div>
     `;

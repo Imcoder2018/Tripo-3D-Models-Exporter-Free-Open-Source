@@ -3,7 +3,7 @@
 // License: MIT - 100% local in-browser processing, zero backend servers or telemetry.
 
 // Background Service Worker v3.2.0 - Tripo 3D Studio
-const EXT_VERSION = "3.2.0";
+const EXT_VERSION = "3.2.1";
 const MAX_MODELS_PER_TAB = 12;
 
 const BLACKLIST_HOSTS = [
@@ -144,13 +144,8 @@ if (chrome.webRequest && chrome.webRequest.onCompleted) {
     },
     {
       urls: [
-        "*://*.tripo3d.ai/*",
-        "*://*.tripo3d.com/*",
-        "*://*.cloudfront.net/*",
-        "*://*.amazonaws.com/*",
-        "*://*.googleapis.com/*",
-        "*://*.r2.cloudflarestorage.com/*",
-        "*://*.aliyuncs.com/*"
+        "https://*.tripo3d.ai/*",
+        "https://*.tripo3d.com/*"
       ]
     }
   );
